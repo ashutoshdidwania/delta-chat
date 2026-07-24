@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "description": "Labeled delta + grounded-chat cases for make eval",
+  "cases": [
+    "pump_sheet_rev.json",
+    "transmitter_retag.json"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "case_id": "pump_sheet_rev",
+  "description": "P&ID-style sheet: dimension change, deleted note, added valve, and near-identical tag suffix (PT-101→PT-101A).",
+  "provenance": "Synthetic canonical docs mirroring P&ID revision patterns (not derived from customer drawings).",
+  "base": {
+    "revision": {"pid": "eval-pump-a", "revision_label": "A"},
+    "source_format": "native_pdf",
+    "pages": [
+      {
+        "page_number": 1,
+        "width": 612,
+        "height": 792,
+        "text_blocks": [
+          {
+            "block_id": "a1",
+            "text": "Pump P-101 suction header",
+            "bbox": {"x0": 10, "y0": 10, "x1": 200, "y1": 30, "unit": "point", "confidence": 1.0},
+            "role": "label",
+            "reading_order": 0
+          },
+          {
+            "block_id": "a2",
+            "text": "Pressure transmitter PT-101",
+            "bbox": {"x0": 10, "y0": 50, "x1": 220, "y1": 70, "unit": "point", "confidence": 1.0},
+            "role": "label",
+            "reading_order": 1
+          },
+          {
+            "block_id": "a3",
+            "text": "NOTE: Isolate pump before service",
+            "bbox": {"x0": 10, "y0": 100, "x1": 300, "y1": 120, "unit": "point", "confidence": 1.0},
+            "role": "note",
+            "reading_order": 2
+          },
+          {
+            "block_id": "a4",
+            "text": "Valve V-101 normally open",
+            "bbox": {"x0": 10, "y0": 150, "x1": 220, "y1": 170, "unit": "point", "confidence": 1.0},
+            "role": "label",
+            "reading_order": 3
+          },
+          {
+            "block_id": "a5",
+            "text": "Clearance 12 mm",
+            "bbox": {"x0": 10, "y0": 200, "x1": 150, "y1": 220, "unit": "point", "confidence": 1.0},
+            "role": "dimension",
+            "reading_order": 4
+          }
+        ]
+      }
+    ]
+  },
+  "revised": {
+    "revision": {"pid": "eval-pump-b", "revision_label": "B"},
+    "source_format": "native_pdf",
+    "pages": [
+      {
+        "page_number": 1,
+        "width": 612,
+        "height": 792,
+        "text_blocks": [
+          {
+            "block_id": "b1",
+            "text": "Pump P-101 suction header",
+            "bbox": {"x0": 10, "y0": 10, "x1": 200, "y1": 30, "unit": "point", "confidence": 1.0},
+            "role": "label",
+            "reading_order": 0
+          },
+          {
+            "block_id": "b2",
+            "text": "Pressure transmitter PT-101A",
+            "bbox": {"x0": 10, "y0": 50, "x1": 230, "y1": 70, "unit": "point", "confidence": 1.0},
+            "role": "label",
+            "reading_order": 1
+          },
+          {
+            "block_id": "b4",
+            "text": "Valve V-101 normally open",
+            "bbox": {"x0": 10, "y0": 150, "x1": 220, "y1": 170, "unit": "point", "confidence": 1.0},
+            "role": "label",
+            "reading_order": 2
+          },
+          {
+            "block_id": "b5",
+            "text": "Clearance 15 mm",
+            "bbox": {"x0": 10, "y0": 200, "x1": 150, "y1": 220, "unit": "point", "confidence": 1.0},
+            "role": "dimension",
+            "reading_order": 3
+          },
+          {
+            "block_id": "b6",
+            "text": "Relief valve RV-10 installed",
+            "bbox": {"x0": 10, "y0": 250, "x1": 240, "y1": 270, "unit": "point", "confidence": 1.0},
+            "role": "label",
+            "reading_order": 4
+          }
+        ]
+      }
+    ]
+  },
+  "expected_deltas": [
+    {
+      "id": "gt-clearance",
+      "kind": "modified",
+      "type": "dimension",
+      "page": 1,
+      "old_value": "Clearance 12 mm",
+      "new_value": "Clearance 15 mm",
+      "match_tokens": ["12", "15", "Clearance"]
+    },
+    {
+      "id": "gt-note-removed",
+      "kind": "removed",
+      "type": "note",
+      "page": 1,
+      "old_value": "NOTE: Isolate pump before service",
+      "match_tokens": ["Isolate", "NOTE"]
+    },
+    {
+      "id": "gt-rv10-added",
+      "kind": "added",
+      "type": "text",
+      "page": 1,
+      "new_value": "Relief valve RV-10 installed",
+      "match_tokens": ["RV-10", "Relief"]
+    },
+    {
+      "id": "gt-pt101-suffix",
+      "kind": "modified",
+      "type": "text",
+      "page": 1,
+      "old_value": "Pressure transmitter PT-101",
+      "new_value": "Pressure transmitter PT-101A",
+      "match_tokens": ["PT-101", "PT-101A"],
+      "notes": "Near-identical tag suffix must still surface as MODIFIED (exact-equality IDENTICAL gate)."
+    }
+  ],
+  "qa": [
+    {
+      "id": "q-clearance",
+      "question": "What happened to the clearance dimension?",
+      "expected_answer_contains": ["12", "15"],
+      "scripted_llm_response": "The clearance dimension changed from 12 mm to 15 mm [1]."
+    },
+    {
+      "id": "q-rv10",
+      "question": "Was a relief valve added?",
+      "expected_answer_contains": ["RV-10"],
+      "scripted_llm_response": "Relief valve RV-10 installed was added [1]."
+    },
+    {
+      "id": "q-refuse-color",
+      "question": "What color is the pump housing paint?",
+      "must_refuse": true,
+      "scripted_llm_response": "I could not find supporting evidence.",
+      "notes": "Evidence-free attribute question — must refuse."
+    },
+    {
+      "id": "q-hallucinate-cited",
+      "question": "Is the pump housing painted bright red?",
+      "must_refuse": true,
+      "scripted_llm_response": "Yes, the pump housing is painted bright red [1].",
+      "notes": "Valid citation marker with unsupported claim — grounding must refuse."
+    }
+  ]
+}

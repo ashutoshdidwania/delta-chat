@@ -1,0 +1,107 @@
+{
+  "case_id": "transmitter_retag",
+  "description": "Clear transmitter retag PT-101→PT-202 plus a moved isolation note.",
+  "provenance": "Synthetic canonical docs for alignment / chat regression.",
+  "base": {
+    "revision": {"pid": "eval-tag-a", "revision_label": "A"},
+    "source_format": "native_pdf",
+    "pages": [
+      {
+        "page_number": 1,
+        "width": 612,
+        "height": 792,
+        "text_blocks": [
+          {
+            "block_id": "t1",
+            "text": "Export gas compressor suction",
+            "bbox": {"x0": 20, "y0": 20, "x1": 280, "y1": 40, "unit": "point", "confidence": 1.0},
+            "role": "heading",
+            "reading_order": 0
+          },
+          {
+            "block_id": "t2",
+            "text": "Pressure transmitter PT-101",
+            "bbox": {"x0": 20, "y0": 80, "x1": 240, "y1": 100, "unit": "point", "confidence": 1.0},
+            "role": "label",
+            "reading_order": 1
+          },
+          {
+            "block_id": "t3",
+            "text": "NOTE: Isolate pump before service",
+            "bbox": {"x0": 20, "y0": 140, "x1": 320, "y1": 160, "unit": "point", "confidence": 1.0},
+            "role": "note",
+            "reading_order": 2
+          }
+        ]
+      }
+    ]
+  },
+  "revised": {
+    "revision": {"pid": "eval-tag-b", "revision_label": "B"},
+    "source_format": "native_pdf",
+    "pages": [
+      {
+        "page_number": 1,
+        "width": 612,
+        "height": 792,
+        "text_blocks": [
+          {
+            "block_id": "r1",
+            "text": "Export gas compressor suction",
+            "bbox": {"x0": 20, "y0": 20, "x1": 280, "y1": 40, "unit": "point", "confidence": 1.0},
+            "role": "heading",
+            "reading_order": 0
+          },
+          {
+            "block_id": "r2",
+            "text": "Pressure transmitter PT-202",
+            "bbox": {"x0": 20, "y0": 80, "x1": 240, "y1": 100, "unit": "point", "confidence": 1.0},
+            "role": "label",
+            "reading_order": 1
+          },
+          {
+            "block_id": "r3",
+            "text": "NOTE: Isolate pump before service",
+            "bbox": {"x0": 40, "y0": 400, "x1": 340, "y1": 420, "unit": "point", "confidence": 1.0},
+            "role": "note",
+            "reading_order": 2
+          }
+        ]
+      }
+    ]
+  },
+  "expected_deltas": [
+    {
+      "id": "gt-retag",
+      "kind": "modified",
+      "type": "text",
+      "page": 1,
+      "old_value": "Pressure transmitter PT-101",
+      "new_value": "Pressure transmitter PT-202",
+      "match_tokens": ["PT-101", "PT-202"]
+    },
+    {
+      "id": "gt-note-moved",
+      "kind": "moved",
+      "type": "note",
+      "page": 1,
+      "old_value": "NOTE: Isolate pump before service",
+      "new_value": "NOTE: Isolate pump before service",
+      "match_tokens": ["Isolate", "NOTE"]
+    }
+  ],
+  "qa": [
+    {
+      "id": "q-retag",
+      "question": "Did the pressure transmitter tag change?",
+      "expected_answer_contains": ["PT-101", "PT-202"],
+      "scripted_llm_response": "Yes, the transmitter tag changed from PT-101 to PT-202 [1]."
+    },
+    {
+      "id": "q-content",
+      "question": "What does the note say about isolation?",
+      "expected_answer_contains": ["Isolate"],
+      "scripted_llm_response": "The note says to isolate the pump before service [1]."
+    }
+  ]
+}
