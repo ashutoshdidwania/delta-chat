@@ -22,7 +22,7 @@ Open [http://localhost:8000/docs](http://localhost:8000/docs).
 
 1. **Upload** two related PDFs via `POST /upload` (or curl below).
 2. **Compare** with `POST /compare` using the two PIDs.
-3. **Report** with `GET /report/{report_id}` — skim Markdown counts.
+3. **Report** with `GET /report/{report_id}?format=markdown` — raw Markdown in the browser (or `?format=json` for machine JSON; omit `format` for the API envelope).
 4. **Chat** with `POST /chat`: ask `What changed?` — expect `[n]` citations.
 5. Ask something unsupported (`What color is the pump?`) — expect exact refusal:
    `I could not find supporting evidence.`

@@ -140,8 +140,16 @@ def test_upload_compare_report_chat_flow(client: TestClient, tmp_path: Path) -> 
 
     report_md = client.get(f"/report/{body['report_id']}", params={"format": "markdown"})
     assert report_md.status_code == 200
-    assert report_md.json()["markdown"]
-    assert report_md.json()["json_payload"] is None
+    assert "text/markdown" in report_md.headers["content-type"]
+    assert report_md.text.startswith("#")
+    assert "Document Delta Report" in report_md.text
+
+    report_json = client.get(f"/report/{body['report_id']}", params={"format": "json"})
+    assert report_json.status_code == 200
+    assert "application/json" in report_json.headers["content-type"]
+    payload = report_json.json()
+    assert "markdown" not in payload  # raw report JSON, not the API envelope
+    assert payload.get("report_id") == body["report_id"] or "schema_version" in payload
 
     chat = client.post(
         "/chat",

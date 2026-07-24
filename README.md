@@ -129,6 +129,11 @@ curl -s -X POST http://localhost:8000/compare \
 Save `comparison_id` / `report_id` from the response.
 
 ```bash
+# Raw Markdown (open in browser or save to .md)
+curl -s "http://localhost:8000/report/<report_id>?format=markdown"
+# Machine JSON payload only
+curl -s "http://localhost:8000/report/<report_id>?format=json" | jq .
+# API envelope (markdown + json_payload fields)
 curl -s "http://localhost:8000/report/<report_id>" | jq -r .markdown
 ```
 
